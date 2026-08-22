@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carcasas y Reparaciones — Cerrajería Barranquilla Elite</title>
+<style>
+  :root {
+    --paper: #f5f6f8; --sheet: #ffffff; --ink: #1a1a1a; --muted: #6b7280;
+    --line: #e2e4e8; --blue: #0D85FD; --blue-ink: #ffffff; --red: #E80000;
+    --shadow: rgba(20, 30, 50, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #14161a; --sheet: #1c1f25; --ink: #e8e6e1; --muted: #9aa0a8; --line: #33373f; --shadow: rgba(0,0,0,0.45); }
+  }
+  :root[data-theme="dark"] { --paper: #14161a; --sheet: #1c1f25; --ink: #e8e6e1; --muted: #9aa0a8; --line: #33373f; --shadow: rgba(0,0,0,0.45); }
+  :root[data-theme="light"] { --paper: #f5f6f8; --sheet: #ffffff; --ink: #1a1a1a; --muted: #6b7280; --line: #e2e4e8; --shadow: rgba(20, 30, 50, 0.12); }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: -apple-system,"Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    min-height: 100vh; margin: 0; padding: 0 0 40px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  .header { width: 100%; max-width: 480px; text-align: center; padding: 20px 16px 16px; }
+  .header img { display: block; height: 56px; width: auto; margin: 0 auto; }
+
+  .hero {
+    width: 100%; max-width: 480px; background: var(--blue); color: var(--blue-ink);
+    padding: 26px 22px 28px; text-align: left;
+  }
+  .hero h1 { font-size: 24px; line-height: 1.25; font-weight: 800; margin: 0 0 12px; text-wrap: balance; }
+  .hero p { font-size: 14.5px; line-height: 1.55; margin: 0 0 18px; opacity: 0.96; }
+  .hero p strong { font-weight: 800; }
+
+  .btn-wa {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--red); color: #ffffff; border: none; border-radius: 10px;
+    padding: 15px 16px; font-size: 15px; font-weight: 800; letter-spacing: .01em;
+    text-decoration: none; cursor: pointer; width: 100%;
+  }
+  .btn-wa:active { transform: scale(0.98); }
+
+  .body-wrap { width: 100%; max-width: 480px; padding: 22px 22px 0; }
+
+  .price-card {
+    background: var(--sheet); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 22px; box-shadow: 0 2px 12px var(--shadow);
+  }
+  .price-card .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
+  .price-card .price { font-size: 26px; font-weight: 800; color: var(--blue); margin: 0 0 4px; }
+  .price-card .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  h2 { font-size: 17px; font-weight: 800; margin: 0 0 14px; }
+
+  ul.features { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  ul.features li { font-size: 14.5px; line-height: 1.5; padding-left: 28px; position: relative; }
+  ul.features li::before {
+    content: "✓"; position: absolute; left: 0; top: -1px; color: #ffffff; font-weight: 800; font-size: 12px;
+    background: var(--blue); width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .trust { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+  .trust p { margin: 0 0 6px; font-size: 13px; color: var(--ink); line-height: 1.5; }
+  .trust p:last-child { margin-bottom: 0; color: var(--muted); }
+  .trust strong { color: var(--blue); }
+
+  .cta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .btn-pdf {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%;
+  }
+  .btn-pdf:active { transform: scale(0.98); }
+
+  .back { display: block; text-align: center; margin-top: 16px; font-size: 12.5px; color: var(--muted); text-decoration: none; }
+
+  @media print {
+    body { padding: 0; background: #ffffff; }
+    .btn-wa, .btn-pdf, .back { display: none; }
+    .price-card, .trust { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <img src="https://cerrajeriabarranquillaelite.com/wp-content/uploads/2020/03/cerrageria-logo-2.png" alt="Cerrajería Barranquilla Elite">
+</div>
+
+<div class="hero">
+  <h1>Carcasas y reparaciones de llave</h1>
+  <p>Tu llave queda como nueva sin tener que hacer una desde cero. Y si nos escribes <strong>AHORA</strong> obtienes una <strong>OFERTA EXCLUSIVA</strong>.</p>
+  <a class="btn-wa" href="https://api.whatsapp.com/send?phone=573007081927&text=Hola%2C%20necesito%20reparar%20o%20cambiar%20la%20carcasa%20de%20mi%20llave" target="_blank" rel="noopener">¡ESCRÍBENOS WHATSAPP!</a>
+</div>
+
+<div class="body-wrap">
+  <div class="price-card">
+    <p class="label">Precio de referencia</p>
+    <p class="price">$90.000 – $180.000</p>
+    <p class="note">Varía según el modelo de la llave</p>
+  </div>
+
+  <h2>¿Cuáles son los beneficios?</h2>
+  <ul class="features">
+    <li>Cambio de carcasa dañada o desgastada</li>
+    <li>Reparación de botones y bisagra</li>
+    <li>Revisión del chip interno</li>
+    <li>Servicio rápido, mismo día</li>
+    <li>Mucho más económico que una llave nueva</li>
+  </ul>
+
+  <div class="trust">
+    <p><strong>+1000 clientes</strong> atendidos en Barranquilla</p>
+    <p>Cra 46 #59-39, barrio Boston, Barranquilla · 300 708 1927</p>
+  </div>
+
+  <div class="cta">
+    <button class="btn-pdf" onclick="window.print()">⬇️ Descargar PDF</button>
+  </div>
+
+  <a class="back" href="index.html">← Ver todos los productos</a>
+</div>
+</body>
+</html>
