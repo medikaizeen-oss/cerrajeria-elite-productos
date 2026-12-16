@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Escríbenos por WhatsApp — Cerrajería Barranquilla Elite</title>
+<!-- Página puente de los anuncios de TikTok. Guarda el clic con un código (ref TKxxxxx) que viaja en el mensaje de WhatsApp.
+     El chat real lo confirma el flujo de n8n "TikTok 2 - Avisar chats reales". Generador: n8n-workflows/gen-tiktok-conversiones.js -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCHC843C77U2ATQOTRRG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<style>
+  :root { --paper:#f5f6f8; --ink:#1a1a1a; --muted:#6b7280; --line:#e2e4e8; --blue:#0D85FD; --wa:#128C4A; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#14161a; --ink:#e8e6e1; --muted:#9aa0a8; --line:#33373f; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,"Segoe UI",system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  header { padding:20px 16px 16px; } header img { display:block; height:56px; width:auto; }
+  main { width:100%; max-width:480px; }
+  .hero { background:var(--blue); color:#fff; padding:28px 22px; }
+  h1 { font-size:26px; line-height:1.2; font-weight:800; margin:0 0 12px; text-wrap:balance; }
+  .hero p { font-size:16px; line-height:1.5; margin:0 0 20px; }
+  .btn { display:block; background:var(--wa); color:#fff; border-radius:10px; padding:18px 16px; font-size:18px; font-weight:800; text-align:center; text-decoration:none; }
+  .btn:active { transform:scale(.98); } .btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  .datos { padding:22px; font-size:15px; line-height:1.6; } .datos p { margin:0 0 14px; }
+  .fino { color:var(--muted); font-size:12.5px; line-height:1.5; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<header><img src="logo.jpg" alt="Cerrajería Barranquilla Elite"></header>
+<main>
+  <section class="hero">
+    <h1 id="titulo">Cotiza para tu carro por WhatsApp</h1>
+    <p>Dinos la marca, el modelo y el año, y te damos el precio.</p>
+    <a class="btn" id="btn" href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n">Escribir por WhatsApp</a>
+  </section>
+  <section class="datos">
+    <p><strong>Cerrajería Barranquilla Elite</strong><br>Carrera 46 #59-39, Barranquilla<br>Tel. 300 708 1927</p>
+    <p class="fino">El mensaje lleva un código de referencia para saber que llegaste por nuestro anuncio en TikTok; puedes borrarlo si prefieres. No le enviamos tu número a TikTok.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var servicios = {
+    push:   ['Encendido push start para tu carro', 'del encendido push start'],
+    alarma: ['Alarma para tu carro', 'de las alarmas'],
+    navaja: ['Llave tipo navaja para tu carro', 'de la llave tipo navaja']
+  };
+  var clave = servicios.hasOwnProperty(q.get('s')) ? q.get('s') : '';
+  if (clave) document.getElementById('titulo').textContent = servicios[clave][0];
+
+  var letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(5), ref = 'TK', i;
+  crypto.getRandomValues(r);
+  for (i = 0; i < 5; i++) ref += letras[r[i] % letras.length];
+
+  var btn = document.getElementById('btn');
+  btn.href = 'https://wa.me/573180333030?text=' + encodeURIComponent(
+    'Hola, vi el video en TikTok y quiero información' + (clave ? ' ' + servicios[clave][1] : '') + ' (ref ' + ref + ')');
+
+  var enviado = false;
+  btn.addEventListener('click', function () {
+    try { ttq.track('ClickButton'); } catch (e) {}
+    if (enviado) return;
+    enviado = true;
+    var ttp = (document.cookie.match(/(?:^|; )_ttp=([^;]+)/) || [])[1] || '';
+    var datos = JSON.stringify({ ref: ref, servicio: clave, anuncio: q.get('a') || '', ttclid: q.get('ttclid') || '', ttp: ttp });
+    var url = 'https://devn8n.contesto247.com/webhook/tiktok-clic-7h3mq';
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url, datos)) return; } catch (e) {}
+    try { fetch(url, { method: 'POST', body: datos, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
