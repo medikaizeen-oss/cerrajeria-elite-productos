@@ -10,68 +10,110 @@
 <script>
 !function (w, d, t) {
   w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-  ttq.load('DCHC843C77U2ATQOTRRG');
-  ttq.page();
+  if (location.hostname === 'medikaizeen-oss.github.io') { ttq.load('DCHC843C77U2ATQOTRRG'); ttq.page(); }
 }(window, document, 'ttq');
 </script>
 <style>
-  :root { --paper:#f5f6f8; --ink:#1a1a1a; --muted:#6b7280; --line:#e2e4e8; --blue:#0D85FD; --wa:#128C4A; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#14161a; --ink:#e8e6e1; --muted:#9aa0a8; --line:#33373f; } }
+  :root { color-scheme:light; --ink:#14181f; --muted:#5b6472; --line:#e3e6eb; --blue:#0B5FC2; --wa:#0F7F41; --oferta:#B42318; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,"Segoe UI",system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
-  header { padding:20px 16px 16px; } header img { display:block; height:56px; width:auto; }
-  main { width:100%; max-width:480px; }
-  .hero { background:var(--blue); color:#fff; padding:28px 22px; }
-  h1 { font-size:26px; line-height:1.2; font-weight:800; margin:0 0 12px; text-wrap:balance; }
-  .hero p { font-size:16px; line-height:1.5; margin:0 0 20px; }
-  .btn { display:block; background:var(--wa); color:#fff; border-radius:10px; padding:18px 16px; font-size:18px; font-weight:800; text-align:center; text-decoration:none; }
-  .btn:active { transform:scale(.98); } .btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
-  .datos { padding:22px; font-size:15px; line-height:1.6; } .datos p { margin:0 0 14px; }
-  .fino { color:var(--muted); font-size:12.5px; line-height:1.5; border-top:1px solid var(--line); padding-top:14px; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif; line-height:1.45; }
+  main { max-width:480px; margin:0 auto; }
+  .marca { padding:10px 18px; } .marca img { display:block; height:38px; width:auto; }
+  .media { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:#14181f; }
+  .oferta { padding:16px 18px 20px; }
+  .poster .media { aspect-ratio:auto; } .poster .marca { padding:7px 18px; } .poster .marca img { height:32px; }
+  .poster .oferta { display:flex; flex-direction:column; padding-top:12px; } .poster .btn { margin-top:0; } .poster h1, .poster .nota { order:1; } .poster h1 { font-size:21px; margin:20px 0 4px; } .poster .datos .btn { margin-top:14px; }
+  h1 { font-size:25px; line-height:1.18; font-weight:800; letter-spacing:-.01em; margin:0 0 8px; text-wrap:balance; }
+  .precio { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin:0 0 2px; }
+  .precio b { font-size:32px; line-height:1.15; font-weight:800; font-variant-numeric:tabular-nums; } .precio span { font-size:17px; font-weight:700; }
+  .nota { margin:0; font-size:14.5px; color:var(--muted); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:14px; background:var(--wa); color:#fff; border-radius:12px; padding:17px 14px; font-size:19px; font-weight:800; text-decoration:none; }
+  .btn svg { width:25px; height:25px; flex:none; } .btn:active { transform:scale(.98); } .btn:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .bajo { margin:9px 0 0; text-align:center; font-size:14px; color:var(--muted); }
+  ul { list-style:none; margin:0; padding:4px 18px; border-top:1px solid var(--line); }
+  li { padding:13px 0; border-bottom:1px solid var(--line); font-size:16px; } li strong { display:block; } li span { color:var(--muted); font-size:15px; }
+  .datos { padding:16px 18px 28px; font-size:15px; } .datos p { margin:0 0 6px; } .fino { color:var(--muted); font-size:13px; margin-top:16px !important; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<header><img src="logo.jpg" alt="Cerrajería Barranquilla Elite"></header>
 <main>
-  <section class="hero">
-    <h1 id="titulo">Cotiza para tu carro por WhatsApp</h1>
-    <p>Dinos la marca, el modelo y el año, y te damos el precio.</p>
-    <a class="btn" id="btn" href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n">Escribir por WhatsApp</a>
+  <div class="marca"><img src="logo.jpg" alt="Cerrajería Barranquilla Elite"></div>
+  <div id="media"><img class="media" src="media/navaja.jpg" alt="Llave tipo navaja hecha en Cerrajería Barranquilla Elite" width="720" height="480"></div>
+  <section class="oferta">
+    <h1 id="titulo">Llaves, alarmas y push start para tu carro</h1>
+    <p class="precio" id="precio" hidden><span id="desde" hidden>Desde</span><b id="ahora"></b></p>
+    <p class="nota" id="nota">Dinos la marca, el modelo y el año, y te damos el precio.</p>
+    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.970.78.79-2.890-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.970-.14.16-.29.18-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.040s.88 2.370 1 2.530c.12.17 1.730 2.640 4.190 3.700.59.25 1.040.4 1.400.52.59.19 1.120.16 1.540.1.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Cotizar mi carro</a>
+    <p class="bajo">Te respondemos por WhatsApp en minutos</p>
   </section>
+  <ul id="razones" hidden></ul>
   <section class="datos">
-    <p><strong>Cerrajería Barranquilla Elite</strong><br>Carrera 46 #59-39, Barranquilla<br>Tel. 300 708 1927</p>
-    <p class="fino">El mensaje lleva un código de referencia para saber que llegaste por nuestro anuncio en TikTok; puedes borrarlo si prefieres.</p>
+    <p><strong>Cerrajería Barranquilla Elite</strong></p>
+    <p>Carrera 46 #59-39, Barranquilla</p>
+    <p>Tel. 300 708 1927</p>
+    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n">Cotizar mi carro</a>
+    <p class="fino">El mensaje lleva un código para saber que llegaste por nuestro video de TikTok.</p>
   </section>
 </main>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
+  var publicada = location.hostname === 'medikaizeen-oss.github.io';   // en la vista previa no se mide ni se guarda nada
+  // Liquidación: 13 a 24 de diciembre de 2026, hora de Colombia. Fuera de esas fechas salen los pósters con precio normal (&v=video muestra la alternativa con video).
+  var hoy = publicada ? Date.now() : (Date.parse(q.get('fecha') || '') || Date.now());
+  var liq = hoy >= Date.parse('2026-12-13T00:00:00-05:00') && hoy < Date.parse('2026-12-25T00:00:00-05:00');
   var servicios = {
-    push:   ['Encendido push start para tu carro', 'del encendido push start'],
-    alarma: ['Alarma para tu carro', 'de las alarmas'],
-    navaja: ['Llave tipo navaja para tu carro', 'de la llave tipo navaja']
+    push: { titulo: 'Enciende tu carro con un botón', en: 'del encendido push start', normal: '$900.000', video: true,
+      alt: 'Push start instalado en un Kia', alto: [1040, 990], altNormal: 'Push start instalado desde $900.000. Con app Bluetooth: $950.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Push start instalado: $850.000, antes $900.000. Con app Bluetooth: $880.000, antes $950.000.', notaPoster: 'Con 2 controles. Para carros que encienden con llave.', nota: 'Instalado, con 2 controles. Para carros que encienden con llave.',
+      razones: [['Págalo en cuotas con Addi', 'Solo con tu cédula.'], ['Listo en unas 2 horas', 'Sales el mismo día con tu carro andando.'], ['Se apaga si te alejas con el control', 'Tu carro queda protegido.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] },
+    alarma: { titulo: 'Alarma con código variable y 2 llaves tipo navaja', en: 'de las alarmas', desde: true, normal: '$450.000',
+      alt: 'Dos llaves tipo navaja con el control de la alarma integrado', alto: [1060, 1000], altNormal: 'Alarma instalada desde $280.000. Tipo navaja desde $450.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Alarma instalada clásica con 2 controles: $270.000, antes $280.000. Tipo navaja con código variable y 2 llaves: $430.000, antes $450.000.', notaPoster: 'El precio de la tipo navaja puede cambiar si tu llave lleva chip.', nota: 'Instalada. El precio puede cambiar si tu llave lleva chip.',
+      razones: [['El control va en la misma llave', 'Abres, cierras y activas la alarma sin otro control.'], ['Código variable', 'La señal cambia cada vez, para que no la puedan copiar.'], ['Instalada en 1 hora', 'Sales el mismo día.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] },
+    navaja: { titulo: 'Cambia tu llave por una tipo navaja', en: 'de la llave tipo navaja', desde: true, normal: '$220.000', video: true,
+      alt: 'Llave tipo navaja de un Mazda', alto: [1040, 974], altNormal: 'Llave tipo navaja, lista el mismo día. Sin chip desde $220.000. Con chip desde $380.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Llave tipo navaja sin chip: $180.000, antes $220.000. Con chip: $330.000, antes $380.000.', notaPoster: '¿No sabes si la tuya lleva chip? Dinos tu carro y te confirmamos.', nota: 'Ese es el precio sin chip. Con chip cuesta más: dinos tu carro y te confirmamos.',
+      razones: [['Lista el mismo día', 'La mayoría sale en unos 20 minutos.'], ['Para la mayoría de las marcas', 'Dinos marca, modelo y año y te confirmamos.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] }
   };
-  var clave = servicios.hasOwnProperty(q.get('s')) ? q.get('s') : '';
-  if (clave) document.getElementById('titulo').textContent = servicios[clave][0];
+  var clave = servicios.hasOwnProperty(q.get('s')) ? q.get('s') : '', s = servicios[clave], $ = function (id) { return document.getElementById(id); };
+  if (s) {
+    $('titulo').textContent = s.titulo;
+    $('desde').hidden = !s.desde; $('ahora').textContent = s.normal;
+    // Los pósters de Facebook ya traen los precios: los de liquidación hasta el 24-dic y los normales después.
+    var poster = liq || q.get('v') !== 'video', arch = clave + (liq ? '-liq' : '-poster');
+    $('precio').hidden = poster; $('nota').textContent = poster ? s.notaPoster : s.nota;
+    if (poster) document.body.className = 'poster';
+    var video = s.video && !poster, m = document.createElement(video ? 'video' : 'img');
+    m.className = 'media'; m.width = poster ? 900 : 720; m.height = poster ? s.alto[liq ? 0 : 1] : 480;
+    if (video) {
+      m.muted = true; m.loop = true; m.playsInline = true; m.setAttribute('muted', ''); m.setAttribute('playsinline', '');
+      m.poster = 'media/' + clave + '.jpg'; m.setAttribute('aria-label', s.alt); m.src = 'media/' + clave + '.mp4';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { m.autoplay = true; }
+    } else { m.alt = poster ? (liq ? s.altLiq : s.altNormal) : s.alt; m.src = 'media/' + (poster ? arch : clave) + '.jpg'; }
+    $('media').replaceChildren(m);
+    if (m.autoplay) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    s.razones.forEach(function (r) { var li = document.createElement('li'), b = document.createElement('strong'), t = document.createElement('span'); b.textContent = r[0]; t.textContent = r[1]; li.append(b, t); $('razones').append(li); });
+    $('razones').hidden = false;
+  }
 
   var letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(5), ref = 'TK', i;
   crypto.getRandomValues(r);
   for (i = 0; i < 5; i++) ref += letras[r[i] % letras.length];
 
-  var btn = document.getElementById('btn');
-  btn.href = 'https://wa.me/573180333030?text=' + encodeURIComponent(
-    'Hola, vi el video en TikTok y quiero información' + (clave ? ' ' + servicios[clave][1] : '') + ' (ref ' + ref + ')');
-
-  var enviado = false;
-  btn.addEventListener('click', function () {
-    try { ttq.track('ClickButton'); } catch (e) {}
-    if (enviado) return;
-    enviado = true;
-    var ttp = (document.cookie.match(/(?:^|; )_ttp=([^;]+)/) || [])[1] || '';
-    var datos = JSON.stringify({ ref: ref, servicio: clave, anuncio: q.get('a') || '', ttclid: q.get('ttclid') || '', ttp: ttp });
-    var url = 'https://devn8n.contesto247.com/webhook/tiktok-clic-7h3mq';
-    try { if (navigator.sendBeacon && navigator.sendBeacon(url, datos)) return; } catch (e) {}
-    try { fetch(url, { method: 'POST', body: datos, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+  var enviado = false, destino = 'https://wa.me/573180333030?text=' + encodeURIComponent(
+    'Hola, vi el video en TikTok y quiero información' + (s ? ' ' + s.en : '') + ' (ref ' + ref + ')');
+  document.querySelectorAll('[data-wa]').forEach(function (btn) {
+    btn.href = destino;
+    btn.addEventListener('click', function () {
+      if (!publicada) return;
+      try { ttq.track('ClickButton'); } catch (e) {}
+      if (enviado) return;
+      enviado = true;
+      var ttp = (document.cookie.match(/(?:^|; )_ttp=([^;]+)/) || [])[1] || '';
+      var datos = JSON.stringify({ ref: ref, servicio: clave, anuncio: q.get('a') || '', ttclid: q.get('ttclid') || '', ttp: ttp });
+      var url = 'https://devn8n.contesto247.com/webhook/tiktok-clic-7h3mq';
+      try { if (navigator.sendBeacon && navigator.sendBeacon(url, datos)) return; } catch (e) {}
+      try { fetch(url, { method: 'POST', body: datos, keepalive: true, mode: 'no-cors' }); } catch (e) {}
+    });
   });
 })();
 </script>
