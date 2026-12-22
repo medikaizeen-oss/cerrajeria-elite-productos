@@ -33,6 +33,8 @@
   ul { list-style:none; margin:0; padding:4px 18px; border-top:1px solid var(--line); }
   li { padding:13px 0; border-bottom:1px solid var(--line); font-size:16px; } li strong { display:block; } li span { color:var(--muted); font-size:15px; }
   .datos { padding:16px 18px 28px; font-size:15px; } .datos p { margin:0 0 6px; } .fino { color:var(--muted); font-size:13px; margin-top:16px !important; }
+  .sello { display:inline-block; margin:0 0 10px; background:var(--oferta); color:#fff; border-radius:999px; padding:5px 12px; font-size:14px; font-weight:800; letter-spacing:.01em; }
+  .pide { margin:4px 0 0; font-size:16.5px; font-weight:700; color:var(--oferta); }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -41,10 +43,12 @@
   <div class="marca"><img src="logo.jpg" alt="Cerrajería Barranquilla Elite"></div>
   <div id="media"><img class="media" src="media/navaja.jpg" alt="Llave tipo navaja hecha en Cerrajería Barranquilla Elite" width="720" height="480"></div>
   <section class="oferta">
+    <p class="sello" id="sello" hidden>Oferta hasta el 24 de diciembre</p>
     <h1 id="titulo">Llaves, alarmas y push start para tu carro</h1>
     <p class="precio" id="precio" hidden><span id="desde" hidden>Desde</span><b id="ahora"></b></p>
     <p class="nota" id="nota">Dinos la marca, el modelo y el año, y te damos el precio.</p>
-    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.970.78.79-2.890-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.970-.14.16-.29.18-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.040s.88 2.370 1 2.530c.12.17 1.730 2.640 4.190 3.700.59.25 1.040.4 1.400.52.59.19 1.120.16 1.540.1.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Cotizar mi carro</a>
+    <p class="pide" id="pide" hidden>Pregunta por WhatsApp tu precio de oferta</p>
+    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.970.78.79-2.890-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.970-.14.16-.29.18-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.040s.88 2.370 1 2.530c.12.17 1.730 2.640 4.190 3.700.59.25 1.040.4 1.400.52.59.19 1.120.16 1.540.1.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg><span class="txt-btn">Cotizar mi carro</span></a>
     <p class="bajo">Te respondemos por WhatsApp en minutos</p>
   </section>
   <ul id="razones" hidden></ul>
@@ -52,7 +56,7 @@
     <p><strong>Cerrajería Barranquilla Elite</strong></p>
     <p>Carrera 46 #59-39, Barranquilla</p>
     <p>Tel. 300 708 1927</p>
-    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n">Cotizar mi carro</a>
+    <a class="btn" data-wa href="https://wa.me/573180333030?text=Hola%2C%20vi%20el%20video%20en%20TikTok%20y%20quiero%20informaci%C3%B3n"><span class="txt-btn">Cotizar mi carro</span></a>
     <p class="fino">El mensaje lleva un código para saber que llegaste por nuestro video de TikTok.</p>
   </section>
 </main>
@@ -60,28 +64,34 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var publicada = location.hostname === 'medikaizeen-oss.github.io';   // en la vista previa no se mide ni se guarda nada
-  // Liquidación: 13 a 24 de diciembre de 2026, hora de Colombia. Fuera de esas fechas salen los pósters con precio normal (&v=video muestra la alternativa con video).
+  // Desde 2026-12-22: por defecto la página NO muestra precio (foto o video del servicio) y anima a pedirlo por WhatsApp.
+  // Hasta el 24 de diciembre (hora de Colombia) sale el sello "Oferta de fin de año"; desde el 25 se quita solo.
+  // &v=poster vuelve a la versión anterior con los pósters con precio (liquidación hasta el 24, precio normal después).
   var hoy = publicada ? Date.now() : (Date.parse(q.get('fecha') || '') || Date.now());
   var liq = hoy >= Date.parse('2026-12-13T00:00:00-05:00') && hoy < Date.parse('2026-12-25T00:00:00-05:00');
   var servicios = {
     push: { titulo: 'Enciende tu carro con un botón', en: 'del encendido push start', normal: '$900.000', video: true,
-      alt: 'Push start instalado en un Kia', alto: [1040, 990], altNormal: 'Push start instalado desde $900.000. Con app Bluetooth: $950.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Push start instalado: $850.000, antes $900.000. Con app Bluetooth: $880.000, antes $950.000.', notaPoster: 'Con 2 controles. Para carros que encienden con llave.', nota: 'Instalado, con 2 controles. Para carros que encienden con llave.',
+      alt: 'Push start instalado en un Kia', alto: [1040, 990], altNormal: 'Push start instalado desde $900.000. Con app Bluetooth: $950.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Push start instalado: $850.000, antes $900.000. Con app Bluetooth: $880.000, antes $950.000.', notaPoster: 'Con 2 controles. Para carros que encienden con llave.', notaSin: 'Instalado, con 2 controles. Para carros que encienden con llave.', nota:'Instalado, con 2 controles. Para carros que encienden con llave.',
       razones: [['Págalo en cuotas con Addi', 'Solo con tu cédula.'], ['Listo en unas 2 horas', 'Sales el mismo día con tu carro andando.'], ['Se apaga si te alejas con el control', 'Tu carro queda protegido.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] },
     alarma: { titulo: 'Alarma con código variable y 2 llaves tipo navaja', en: 'de las alarmas', desde: true, normal: '$450.000',
-      alt: 'Dos llaves tipo navaja con el control de la alarma integrado', alto: [1060, 1000], altNormal: 'Alarma instalada desde $280.000. Tipo navaja desde $450.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Alarma instalada clásica con 2 controles: $270.000, antes $280.000. Tipo navaja con código variable y 2 llaves: $430.000, antes $450.000.', notaPoster: 'El precio de la tipo navaja puede cambiar si tu llave lleva chip.', nota: 'Instalada. El precio puede cambiar si tu llave lleva chip.',
+      alt: 'Dos llaves tipo navaja con el control de la alarma integrado', alto: [1060, 1000], altNormal: 'Alarma instalada desde $280.000. Tipo navaja desde $450.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Alarma instalada clásica con 2 controles: $270.000, antes $280.000. Tipo navaja con código variable y 2 llaves: $430.000, antes $450.000.', notaPoster: 'El precio de la tipo navaja puede cambiar si tu llave lleva chip.', notaSin: 'Instalada en tu carro, con 2 llaves tipo navaja. Dinos marca, modelo y año y te damos el precio.', nota:'Instalada. El precio puede cambiar si tu llave lleva chip.',
       razones: [['El control va en la misma llave', 'Abres, cierras y activas la alarma sin otro control.'], ['Código variable', 'La señal cambia cada vez, para que no la puedan copiar.'], ['Instalada en 1 hora', 'Sales el mismo día.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] },
     navaja: { titulo: 'Cambia tu llave por una tipo navaja', en: 'de la llave tipo navaja', desde: true, normal: '$220.000', video: true,
-      alt: 'Llave tipo navaja de un Mazda', alto: [1040, 974], altNormal: 'Llave tipo navaja, lista el mismo día. Sin chip desde $220.000. Con chip desde $380.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Llave tipo navaja sin chip: $180.000, antes $220.000. Con chip: $330.000, antes $380.000.', notaPoster: '¿No sabes si la tuya lleva chip? Dinos tu carro y te confirmamos.', nota: 'Ese es el precio sin chip. Con chip cuesta más: dinos tu carro y te confirmamos.',
+      alt: 'Llave tipo navaja de un Mazda', alto: [1040, 974], altNormal: 'Llave tipo navaja, lista el mismo día. Sin chip desde $220.000. Con chip desde $380.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Llave tipo navaja sin chip: $180.000, antes $220.000. Con chip: $330.000, antes $380.000.', notaPoster: '¿No sabes si la tuya lleva chip? Dinos tu carro y te confirmamos.', notaSin: 'Con chip o sin chip. Dinos marca, modelo y año y te damos el precio.', nota:'Ese es el precio sin chip. Con chip cuesta más: dinos tu carro y te confirmamos.',
       razones: [['Lista el mismo día', 'La mayoría sale en unos 20 minutos.'], ['Para la mayoría de las marcas', 'Dinos marca, modelo y año y te confirmamos.'], ['6 meses de garantía', 'En Barranquilla, en nuestro taller.']] }
   };
   var clave = servicios.hasOwnProperty(q.get('s')) ? q.get('s') : '', s = servicios[clave], $ = function (id) { return document.getElementById(id); };
   if (s) {
     $('titulo').textContent = s.titulo;
     $('desde').hidden = !s.desde; $('ahora').textContent = s.normal;
-    // Los pósters de Facebook ya traen los precios: los de liquidación hasta el 24-dic y los normales después.
-    var poster = liq || q.get('v') !== 'video', arch = clave + (liq ? '-liq' : '-poster');
-    $('precio').hidden = poster; $('nota').textContent = poster ? s.notaPoster : s.nota;
+    // Los pósters de Facebook ya traen los precios: los de liquidación hasta el 24-dic y los normales después. Solo con &v=poster.
+    var poster = q.get('v') === 'poster', arch = clave + (liq ? '-liq' : '-poster');
+    $('precio').hidden = true; $('nota').textContent = poster ? s.notaPoster : s.notaSin;
     if (poster) document.body.className = 'poster';
+    else if (liq) {
+      $('sello').hidden = false; $('pide').hidden = false;
+      document.querySelectorAll('.txt-btn').forEach(function (t) { t.textContent = 'Pedir mi precio de oferta'; });
+    }
     var video = s.video && !poster, m = document.createElement(video ? 'video' : 'img');
     m.className = 'media'; m.width = poster ? 900 : 720; m.height = poster ? s.alto[liq ? 0 : 1] : 480;
     if (video) {
@@ -93,7 +103,7 @@
     if (m.autoplay) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () {}); }
     s.razones.forEach(function (r) { var li = document.createElement('li'), b = document.createElement('strong'), t = document.createElement('span'); b.textContent = r[0]; t.textContent = r[1]; li.append(b, t); $('razones').append(li); });
     $('razones').hidden = false;
-  }
+  } else if (liq) { $('sello').hidden = false; $('pide').hidden = false; }
 
   var letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(5), ref = 'TK', i;
   crypto.getRandomValues(r);
