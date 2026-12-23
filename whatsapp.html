@@ -69,6 +69,18 @@
   // &v=poster vuelve a la versión anterior con los pósters con precio (liquidación hasta el 24, precio normal después).
   var hoy = publicada ? Date.now() : (Date.parse(q.get('fecha') || '') || Date.now());
   var liq = hoy >= Date.parse('2026-12-13T00:00:00-05:00') && hoy < Date.parse('2026-12-25T00:00:00-05:00');
+  // Prueba desde el 25-dic-2026: cada visitante ve al azar la página sin precio o la de pósters con precio normal (siempre la misma).
+  // El último carácter del código dice cuál vio: número = con precio, letra = sin precio. &v=poster o &v=sin fuerzan una.
+  var prueba = hoy >= Date.parse('2026-12-25T00:00:00-05:00'), version = q.get('v');
+  if (version !== 'poster' && version !== 'sin') {
+    version = 'sin';
+    if (prueba) {
+      var guardada = null;
+      try { guardada = localStorage.getItem('version-pagina'); } catch (e) {}
+      version = guardada === 'poster' || guardada === 'sin' ? guardada : (crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? 'poster' : 'sin');
+      try { localStorage.setItem('version-pagina', version); } catch (e) {}
+    }
+  }
   var servicios = {
     push: { titulo: 'Enciende tu carro con un botón', en: 'del encendido push start', normal: '$900.000', video: true,
       alt: 'Push start instalado en un Kia', alto: [1040, 990], altNormal: 'Push start instalado desde $900.000. Con app Bluetooth: $950.000.', altLiq: 'Liquidación hasta el 24 de diciembre. Push start instalado: $850.000, antes $900.000. Con app Bluetooth: $880.000, antes $950.000.', notaPoster: 'Con 2 controles. Para carros que encienden con llave.', notaSin: 'Instalado, con 2 controles. Para carros que encienden con llave.', nota:'Instalado, con 2 controles. Para carros que encienden con llave.',
@@ -84,8 +96,8 @@
   if (s) {
     $('titulo').textContent = s.titulo;
     $('desde').hidden = !s.desde; $('ahora').textContent = s.normal;
-    // Los pósters de Facebook ya traen los precios: los de liquidación hasta el 24-dic y los normales después. Solo con &v=poster.
-    var poster = q.get('v') === 'poster', arch = clave + (liq ? '-liq' : '-poster');
+    // Los pósters de Facebook ya traen los precios: los de liquidación hasta el 24-dic y los normales después. Con &v=poster o en la prueba desde el 25.
+    var poster = version === 'poster', arch = clave + (liq ? '-liq' : '-poster');
     $('precio').hidden = true; $('nota').textContent = poster ? s.notaPoster : s.notaSin;
     if (poster) document.body.className = 'poster';
     else if (liq) {
@@ -107,7 +119,9 @@
 
   var letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r = new Uint32Array(5), ref = 'TK', i;
   crypto.getRandomValues(r);
-  for (i = 0; i < 5; i++) ref += letras[r[i] % letras.length];
+  for (i = 0; i < 4; i++) ref += letras[r[i] % letras.length];
+  var finales = version === 'poster' && s ? '23456789' : 'ABCDEFGHJKMNPQRSTUVWXYZ';
+  ref += finales[r[4] % finales.length];
 
   var enviado = false, destino = 'https://wa.me/573180333030?text=' + encodeURIComponent(
     'Hola, vi el video en TikTok y quiero información' + (s ? ' ' + s.en : '') + ' (ref ' + ref + ')');
